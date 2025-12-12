@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Reingeniería</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+    header { background: linear-gradient(45deg,#ff0099,#ff6600); color:#fff; padding:20px; text-align:center; font-size:28px; font-weight:bold; }
+    nav { background:#222; padding:10px; text-align:center; }
+    nav a { color:#ffcc00; margin:0 18px; font-weight:bold; text-decoration:none; font-size:18px; }
+
+    section {
+        width: 90%;
+        max-width: 900px;
+        background: white;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    }
+
+    h2 { color:#ff0066; border-left:6px solid #ff6600; padding-left:10px; }
+
+    label { font-weight:bold; color:#333; }
+
+    input {
+        width:100%; padding:8px; margin-bottom:15px;
+        border-radius:6px; border:1px solid #aaa;
+    }
+
+    button {
+        background:#ff0066; color:white;
+        border:none; padding:12px 20px;
+        border-radius:8px; font-size:16px;
+        cursor:pointer; font-weight:bold;
+    }
+
+    button:hover { background:#ff3300; }
+
+    iframe {
+        width:100%; height:350px;
+        border-radius:12px; border:3px solid #ff0099;
+        margin-top:15px;
+    }
+</style>
+</head>
+<body>
+
+<header>Reingeniería Empresarial</header>
+
+<nav>
+    <a href="#info">Información</a>
+    <a href="#test">Test</a>
+    <a href="#video">Video</a>
+</nav>
+
+<section id="info">
+    <h2>¿Qué es la Reingeniería?</h2>
+
+    <p>
+        La reingeniería es un proceso que rediseña por completo la forma en la que opera una empresa, con el objetivo de mejorar costos, tiempos, calidad y eficiencia. Implica reconstruir procesos desde cero utilizando nuevas tecnologías y estrategias, y no solamente ajustar lo que ya existe.
+    </p>
+
+    <p>
+        En el área de informática, la reingeniería es fundamental para actualizar sistemas desactualizados, mejorar la estructura tecnológica, optimizar tiempos de respuesta, automatizar tareas repetitivas, mejorar la experiencia del usuario y aumentar la productividad.
+    </p>
+
+    <p style="background:#ffcc00;padding:12px;border-radius:10px;color:#000;font-weight:bold;">
+        Nota: Este servicio es exclusivo para empresas del área de informática.
+    </p>
+</section>
+
+<section id="test">
+    <h2>Formulario de Solicitud de Reingeniería</h2>
+
+    <form id="formulario">
+
+        <label>1. ¿Cuál es su nombre completo?</label>
+        <input name="r1" required>
+
+        <label>2. ¿Cómo se llama su empresa de informática?</label>
+        <input name="r2" required>
+
+        <label>3. ¿Qué proceso desea mejorar mediante reingeniería?</label>
+        <input name="r3" required>
+
+        <label>4. ¿Qué problema principal presenta el proceso actual?</label>
+        <input name="r4" required>
+
+        <label>5. ¿Por qué considera necesario rediseñar este proceso?</label>
+        <input name="r5" required>
+
+        <label>6. ¿Qué busca lograr con la reingeniería?</label>
+        <input name="r6" required>
+
+        <label>7. ¿Cuánto tiempo lleva operando este proceso sin cambios?</label>
+        <input name="r7" required>
+
+        <label>8. ¿Qué herramientas o tecnologías utiliza actualmente?</label>
+        <input name="r8" required>
+
+        <label>9. ¿Qué fallas o errores ocurren con mayor frecuencia?</label>
+        <input name="r9" required>
+
+        <label>10. ¿Cuánto tiempo toma realizar este proceso?</label>
+        <input name="r10" required>
+
+        <label>11. ¿Cuántas áreas o departamentos están involucrados?</label>
+        <input name="r11" required>
+
+        <label>12. ¿Qué tan satisfechos están los usuarios o clientes internos?</label>
+        <input name="r12" required>
+
+        <label>13. ¿Qué tecnología nueva le gustaría implementar?</label>
+        <input name="r13" required>
+
+        <label>14. ¿Cómo imagina el proceso ideal después de la reingeniería?</label>
+        <input name="r14" required>
+
+        <label>15. ¿Cuenta con presupuesto aproximado para la reingeniería?</label>
+        <input name="r15" required>
+
+    </form>
+
+    <button onclick="generarPDF()">Generar PDF</button>
+</section>
+
+<section id="video">
+    <h2>Video Explicativo</h2>
+    <p>
+       
+    </p>
+
+    <iframe 
+  src="https://drive.google.com/file/d/1JAQBKqTjLfo-KZTWzbAWHXze-P2aL_ES/preview" 
+  allow="autoplay"
+  style="width:100%; height:300px; border-radius:10px; border:none;">
+</iframe>
+
+</section>
+
+<script>
+function generarPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    let y = 18;
+
+    doc.setFont("Helvetica","bold");
+    doc.setFontSize(16);
+    doc.text("Reporte de Solicitud de Reingeniería", 14, 12);
+    doc.setLineWidth(0.5);
+    doc.line(10, 14, 200, 14);
+
+    const form = document.getElementById("formulario");
+    const data = new FormData(form);
+
+    const preguntas = [
+        "1. Nombre completo:",
+        "2. Empresa:",
+        "3. Proceso a mejorar:",
+        "4. Problema principal:",
+        "5. Motivo de rediseño:",
+        "6. Objetivo de la reingeniería:",
+        "7. Tiempo sin actualizaciones:",
+        "8. Tecnologías actuales:",
+        "9. Fallas frecuentes:",
+        "10. Tiempo del proceso:",
+        "11. Áreas involucradas:",
+        "12. Nivel de satisfacción:",
+        "13. Tecnología deseada:",
+        "14. Proceso ideal:",
+        "15. Presupuesto disponible:"
+    ];
+
+    const respuestas = [...data.values()];
+
+    doc.setFontSize(11);
+    for(let i = 0; i < preguntas.length; i++) {
+        doc.setFont("Helvetica","bold");
+        doc.text(preguntas[i], 10, y);
+        y += 6;
+
+        doc.setFont("Helvetica","normal");
+        doc.text(respuestas[i] || "-", 14, y);
+        y += 8;
+    }
+
+    doc.setFont("Helvetica","bold");
+    doc.text("Este programa es para puro proceso de reingeniería de empresa.", 10, 270);
+    doc.text("Solo para empresas del área de informática.", 10, 278);
+
+    doc.save("Reingenieria.pdf");
+}
+</script>
+
+</body>
+</html>
